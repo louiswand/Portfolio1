@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Louis Wand · B2B Technology Marketing</title>
+  <meta name="description" content="Senior B2B technology marketing strategist based in Sydney. Campaign delivery, marketing operations, and AI-augmented workflows for SaaS, MSPs, and cybersecurity vendors.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --bg-elevated: #111112;
+      --text: #e8e6e3;
+      --muted: #8a8780;
+      --muted-soft: #5a5853;
+      --accent: #6b8eff;
+      --border: rgba(232, 230, 227, 0.08);
+      --max-text: 720px;
+      --max-wide: 960px;
+      --serif: "Fraunces", Georgia, "Times New Roman", serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.65;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 180ms ease;
+    }
+    a:hover { border-bottom-color: var(--accent); }
+
+    /* Navigation */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid transparent;
+      transition: border-color 240ms ease;
+    }
+    .nav.scrolled { border-bottom-color: var(--border); }
+    .nav-inner {
+      max-width: var(--max-wide);
+      margin: 0 auto;
+      padding: 20px 32px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 36px;
+    }
+    .nav-link {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      border-bottom: none;
+    }
+    .nav-link:hover { color: var(--text); border-bottom: none; }
+
+    /* Containers */
+    main { display: block; }
+    .container {
+      max-width: var(--max-text);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    .container-wide {
+      max-width: var(--max-wide);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 120px 0 80px;
+    }
+    .hero-photo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      display: block;
+      margin-bottom: 48px;
+    }
+    .hero-name {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(48px, 7vw, 84px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+    }
+    .hero-tag {
+      font-size: 19px;
+      color: var(--muted);
+      margin: 0 0 32px;
+      font-weight: 400;
+    }
+    .hero-meta {
+      font-size: 13px;
+      color: var(--muted-soft);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* Intro */
+    .intro {
+      padding: 40px 0 100px;
+    }
+    .intro p {
+      font-size: 20px;
+      line-height: 1.55;
+      color: var(--text);
+      margin: 0;
+      font-weight: 400;
+    }
+
+    /* Sections */
+    section { scroll-margin-top: 80px; }
+    .section-label {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted-soft);
+      font-weight: 500;
+      margin: 0 0 48px;
+    }
+    .section-heading {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(32px, 4.5vw, 44px);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      margin: 0 0 64px;
+    }
+
+    /* Work */
+    .work {
+      padding: 60px 0 80px;
+    }
+    .case-study {
+      margin-bottom: 120px;
+    }
+    .case-study:last-child { margin-bottom: 0; }
+
+    .case-label {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin: 0 0 18px;
+    }
+    .case-heading {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(26px, 3.4vw, 34px);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin: 0 0 18px;
+      max-width: var(--max-text);
+    }
+    .case-summary {
+      font-size: 18px;
+      color: var(--muted);
+      margin: 0 0 56px;
+      max-width: var(--max-text);
+      line-height: 1.55;
+    }
+    .case-body {
+      max-width: var(--max-text);
+    }
+    .case-subsection {
+      margin-bottom: 36px;
+    }
+    .case-subsection:last-of-type { margin-bottom: 0; }
+    .case-subheading {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin: 0 0 12px;
+    }
+    .case-subsection p {
+      margin: 0;
+      color: var(--text);
+    }
+    .case-stack {
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .case-diagram {
+      margin-top: 64px;
+      padding: 8px 0;
+    }
+    .case-diagram svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+    }
+
+    /* Capabilities */
+    .capabilities {
+      padding: 80px 0;
+    }
+    .cap-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    .cap-item h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 20px;
+      letter-spacing: -0.005em;
+      margin: 0 0 10px;
+      color: var(--text);
+    }
+    .cap-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* Background */
+    .background {
+      padding: 80px 0;
+    }
+    .background p {
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--text);
+      margin: 0;
+    }
+
+    /* Contact */
+    .contact {
+      padding: 80px 0 120px;
+    }
+    .contact-line {
+      font-size: 19px;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .contact-link {
+      font-size: 19px;
+      color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+    }
+    .footer-inner {
+      max-width: var(--max-wide);
+      margin: 0 auto;
+      padding: 0 32px;
+      font-size: 13px;
+      color: var(--muted-soft);
+      letter-spacing: 0.04em;
+    }
+
+    /* Fade-in animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 700ms cubic-bezier(0.22, 0.61, 0.36, 1), transform 700ms cubic-bezier(0.22, 0.61, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* Responsive */
+    @media (min-width: 720px) {
+      .cap-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 56px 64px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .container, .container-wide, .footer-inner, .nav-inner { padding-left: 24px; padding-right: 24px; }
+      .hero { padding: 80px 0 60px; }
+      .hero-photo { width: 96px; height: 96px; margin-bottom: 36px; }
+      .intro p { font-size: 18px; }
+      .intro { padding: 24px 0 72px; }
+      .work { padding: 40px 0 60px; }
+      .case-study { margin-bottom: 88px; }
+      .case-summary { font-size: 17px; margin-bottom: 40px; }
+      .case-diagram { margin-top: 48px; }
+      .capabilities, .background { padding: 60px 0; }
+      .contact { padding: 60px 0 96px; }
+      .section-heading { margin-bottom: 48px; }
+      .nav-inner { gap: 24px; padding-top: 16px; padding-bottom: 16px; }
+      .nav-link { font-size: 13px; }
+    }
+
+    @media (max-width: 420px) {
+      .nav-inner { justify-content: space-between; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#work" class="nav-link">Work</a>
+      <a href="#background" class="nav-link">Background</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <section class="hero">
+      <div class="container">
+        <img src="images/profile.jpg" alt="Louis Wand" class="hero-photo" width="120" height="120">
+        <h1 class="hero-name">Louis Wand</h1>
+        <p class="hero-tag">B2B digital marketing specialist</p>
+        <p class="hero-meta">6+ years &middot; SaaS, MSPs, Cybersecurity &middot; ANZ / UKI</p>
+      </div>
+    </section>
+
+    <section class="intro">
+      <div class="container">
+        <p>B2B digital marketing specialist with 6+ years across SaaS, MSP, Cybersecurity, and channel marketing in ANZ, UKI, and global markets. Currently managing end-to-end campaign delivery for 10 concurrent client accounts at TechTent, spanning paid social, content development, SEO, CRM management, landing page development, and building AI-augmented campaign systems. Track record of building scalable marketing operations, generating new revenue streams through productised offerings, and translating technical narratives into commercial outcomes for executive buyers.</p>
+      </div>
+    </section>
+
+    <section class="work" id="work">
+      <div class="container-wide">
+        <p class="section-label">Selected Work</p>
+        <h2 class="section-heading">Three pieces of work that explain how I think.</h2>
+
+        <article class="case-study reveal">
+          <p class="case-label">TechTent &middot; 2025</p>
+          <h3 class="case-heading">Building an AI campaign delivery system that gave the team back 30% of their time</h3>
+          <p class="case-summary">Designed and built TechTent's internal AI workflow across the full five-stage campaign delivery process, from planning to reporting.</p>
+
+          <div class="case-body">
+            <div class="case-subsection">
+              <p class="case-subheading">Context</p>
+              <p>TechTent runs end-to-end B2B campaigns for around ten concurrent technology clients. Campaign delivery was high-quality but time-intensive, with consultants spending hours on repetitive structural work (campaign plans, copy packs, launch summaries) instead of strategy. I was asked to look at where AI could realistically take load off the team without sacrificing the consultancy-grade output clients expect.</p>
+            </div>
+
+            <div class="case-subsection">
+              <p class="case-subheading">Approach</p>
+              <p>I built a suite of custom Claude skills mapped to TechTent's five-stage campaign delivery workflow: Campaign Plan, Copy Pack, Content Development and Campaign Launch Summary. Each skill produces structured .docx deliverables with consistent TechTent formatting, tone, and section structure, drawing from each client's messaging architecture and ICP brief. On top of the delivery skills, I built reporting checkpoints and the weekly reporting email skill that surfaces LinkedIn ad performance, GA web traffic, and prospecting activity in a consistent format every Friday. The whole system was rolled out across the team with documentation and training.</p>
+            </div>
+
+            <div class="case-subsection">
+              <p class="case-subheading">Outcome</p>
+              <p>Campaign turnaround reduced by approximately 30%. Deliverable consistency lifted across the team. Consultants spend more time on strategic conversations with clients and less on document structuring. The system also became the foundation for productising three new service lines.</p>
+            </div>
+
+            <div class="case-subsection">
+              <p class="case-subheading">Stack</p>
+              <p class="case-stack">Claude, custom skills, docx generation, GA4, LinkedIn Ads, HubSpot.</p>
+            </div>
+          </div>
+
+          <div class="case-diagram" aria-hidden="true">
+            <svg viewBox="0 0 960 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five-stage campaign delivery flow diagram">
+              <g font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#e8e6e3">
+                <!-- Stage 1 -->
+                <rect x="20" y="25" width="160" height="60" fill="none" stroke="#6b8eff" stroke-width="1" rx="2"/>
+                <text x="100" y="60" text-anchor="middle" dominant-baseline="middle">Campaign Plan</text>
+
+                <!-- Arrow 1 -->
+                <line x1="186" y1="55" x2="208" y2="55" stroke="#5a5853" stroke-width="1"/>
+                <polygon points="208,51 215,55 208,59" fill="#5a5853"/>
+
+                <!-- Stage 2 -->
+                <rect x="220" y="25" width="160" height="60" fill="none" stroke="#6b8eff" stroke-width="1" rx="2"/>
+                <text x="300" y="60" text-anchor="middle" dominant-baseline="middle">Copy Pack</text>
+
+                <!-- Arrow 2 -->
+                <line x1="386" y1="55" x2="408" y2="55" stroke="#5a5853" stroke-width="1"/>
+                <polygon points="408,51 415,55 408,59" fill="#5a5853"/>
+
+                <!-- Stage 3 -->
+                <rect x="420" y="25" width="160" height="60" fill="none" stroke="#6b8eff" stroke-width="1" rx="2"/>
+                <text x="500" y="60" text-anchor="middle" dominant-baseline="middle">Launch</text>
+
+                <!-- Arrow 3 -->
+                <line x1="586" y1="55" x2="608" y2="55" stroke="#5a5853" stroke-width="1"/>
+                <polygon points="608,51 615,55 608,59" fill="#5a5853"/>
+
+                <!-- Stage 4 -->
+                <rect x="620" y="25" width="160" height="60" fill="none" stroke="#6b8eff" stroke-width="1" rx="2"/>
+                <text x="700" y="60" text-anchor="middle" dominant-baseline="middle">Reporting</text>
+
+                <!-- Arrow 4 -->
+                <line x1="786" y1="55" x2="808" y2="55" stroke="#5a5853" stroke-width="1"/>
+                <polygon points="808,51 815,55 808,59" fill="#5a5853"/>
+
+                <!-- Stage 5 -->
+                <rect x="820" y="25" width="120" height="60" fill="none" stroke="#6b8eff" stroke-width="1" rx="2"/>
+                <text x="880" y="52" text-anchor="middle" dominant-baseline="middle">Weekly</text>
+                <text x="880" y="70" text-anchor="middle" dominant-baseline="middle">Snapshot</text>
+              </g>
+            </svg>
+          </div>
+        </article>
+
+        <article class="case-study reveal">
+          <p class="case-label">Mia-Platform &middot; 2022 to 2024</p>
+          <h3 class="case-heading">Standing up demand generation from zero as the first UK hire</h3>
+          <p class="case-summary">Built the UKI region's digital demand generation engine from a blank slate and hit year-one marketing-sourced revenue targets.</p>
+
+          <div class="case-body">
+            <div class="case-subsection">
+              <p class="case-subheading">Context</p>
+              <p>Mia-Platform is a Milan-headquartered cloud-native platform company. I was hired as the first UK employee to establish the region, with a brief that combined go-to-market setup, partnerships, sales enablement, and content. There was no existing UK pipeline, no nurture programme, no lifecycle architecture, and no regional demand engine. The board had a year-one marketing-sourced revenue target to hit, and the entire demand side of the equation was mine to build.</p>
+            </div>
+
+            <div class="case-subsection">
+              <p class="case-subheading">Approach</p>
+              <p>I built the full digital demand generation stack from scratch. That meant designing the lifecycle stage architecture, defining the lead scoring model, and standing up a multi-stream nurture programme aligned to the buying journey for platform engineers, CTOs, and solution architects. Each nurture stream had stage-appropriate content, engagement triggers, and behavioural flagging so that the BDR team got an enriched, scored lead with context, not a cold name. I ran the MQL-to-SQL reporting layer myself and tuned the programme monthly based on conversion data. Alongside the digital build, I spent six months in a hybrid sales seat booking and running first meetings with enterprise CTOs, which kept the feedback loop between marketing and sales tight.</p>
+            </div>
+
+            <div class="case-subsection">
+              <p class="case-subheading">Outcome</p>
+              <p>UKI hit its year-one marketing-sourced revenue target. The nurture programme became the template for how the company built out subsequent regions. The lifecycle architecture I designed remained in place after I left.</p>
+            </div>
+
+            <div class="case-subsection">
+              <p class="case-subheading">Stack</p>
+              <p class="case-stack">HubSpot, lifecycle architecture, lead scoring, MQL-to-SQL reporting, Paid Ads.</p>
+            </div>
+          </div>
+
+          <div class="case-diagram" aria-hidden="true">
+            <svg viewBox="0 0 960 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Demand generation funnel diagram">
+              <g font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#e8e6e3">
+                <!-- Funnel stages, narrowing -->
+                <rect x="180" y="20" width="600" height="48" fill="none" stroke="#6b8eff" stroke-width="1" rx="2"/>
+                <text x="480" y="48" text-anchor="middle" dominant-baseline="middle">Awareness content</text>
+
+                <line x1="480" y1="74" x2="480" y2="86" stroke="#5a5853" stroke-width="1"/>
+                <polygon points="476,86 484,86 480,93" fill="#5a5853"/>
+
+                <rect x="230" y="98" width="500" height="48" fill="none" stroke="#6b8eff" stroke-width="1" rx="2"/>
+                <text x="480" y="126" text-anchor="middle" dominant-baseline="middle">Engagement triggers</text>
+
+                <line x1="480" y1="152" x2="480" y2="164" stroke="#5a5853" stroke-width="1"/>
+                <polygon points="476,164 484,164 480,171" fill="#5a5853"/>
+
+                <rect x="280" y="176" width="400" height="48" fill="none" stroke="#6b8eff" stroke-width="1" rx="2"/>
+                <text x="480" y="204" text-anchor="middle" dominant-baseline="middle">Lead scoring</text>
+
+                <line x1="480" y1="230" x2="480" y2="242" stroke="#5a5853" stroke-width="1"/>
+                <polygon points="476,242 484,242 480,249" fill="#5a5853"/>
+
+                <rect x="340" y="254" width="280" height="42" fill="none" stroke="#6b8eff" stroke-width="1" rx="2"/>
+                <text x="480" y="279" text-anchor="middle" dominant-baseline="middle">MQL</text>
+
+                <line x1="480" y1="302" x2="480" y2="308" stroke="#5a5853" stroke-width="1"/>
+
+                <text x="480" y="328" text-anchor="middle" dominant-baseline="middle" fill="#8a8780" font-size="12" letter-spacing="2">SQL HANDOFF &rarr; SALES</text>
+              </g>
+            </svg>
+          </div>
+        </article>
+
+        <article class="case-study reveal">
+          <p class="case-label">TechTent client &middot; SaaS vendor &middot; 2025</p>
+          <h3 class="case-heading">From one inbound lead a year to fifteen a month</h3>
+          <p class="case-summary">Rebuilt the full marketing stack for an Australian SaaS vendor, working directly with the founder to scale inbound from near-zero to a rolling fifteen leads per month.</p>
+
+          <div class="case-body">
+            <div class="case-subsection">
+              <p class="case-subheading">Context</p>
+              <p>An Australian SaaS technology vendor came to TechTent generating roughly one inbound marketing lead in the previous twelve months. Their CRM lifecycle stages were scrambled, audiences were undefined, ad accounts were under-utilised, and there was no coherent picture of who they were actually trying to reach. The founder was the marketing function. I was brought in to rebuild the marketing maturity end-to-end and work one-on-one with the founder throughout, with monthly inbound volume as the headline metric.</p>
+            </div>
+
+            <div class="case-subsection">
+              <p class="case-subheading">Approach</p>
+              <p>I started with the CRM, because nothing else mattered if the lifecycle data was unreliable. I rebuilt the lifecycle stage definitions, cleaned the existing contact base, and put a scalable structure in place that could absorb growth. From there, I ran a complete audience segmentation exercise, defining the ICP, sub-segments, and the messaging hooks each segment actually responded to. Paid media activity was rebuilt on top of that foundation: LinkedIn Ads for upper-funnel awareness and account-targeted activity, Google Ads for high-intent capture. Tracking was put in place so we could attribute leads back to channel and campaign properly. I worked weekly with the founder, walking them through performance, refining the ICP, and shaping the next set of creative and audience tests.</p>
+            </div>
+
+            <div class="case-subsection">
+              <p class="case-subheading">Outcome</p>
+              <p>Inbound lead volume scaled from approximately one lead in the prior twelve months to a rolling monthly figure of around fifteen inbound leads. The CRM is now structured to scale and the founder has a working marketing operating model rather than ad-hoc activity. Marketing-attributable pipeline is being tracked properly for the first time.</p>
+            </div>
+
+            <div class="case-subsection">
+              <p class="case-subheading">Stack</p>
+              <p class="case-stack">HubSpot, LinkedIn Ads, Google Ads, GA4, ICP segmentation.</p>
+            </div>
+          </div>
+
+          <div class="case-diagram" aria-hidden="true">
+            <svg viewBox="0 0 960 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Before and after marketing stack diagram">
+              <g font-family="Inter, sans-serif" font-size="12" font-weight="500">
+                <!-- Section labels -->
+                <text x="120" y="24" text-anchor="middle" fill="#5a5853" font-size="11" letter-spacing="2">BEFORE</text>
+                <text x="720" y="24" text-anchor="middle" fill="#6b8eff" font-size="11" letter-spacing="2">AFTER</text>
+
+                <!-- Divider -->
+                <line x1="450" y1="20" x2="450" y2="370" stroke="#222222" stroke-width="1" stroke-dasharray="3 5"/>
+
+                <!-- BEFORE: scrambled disconnected elements -->
+                <g fill="#5a5853" stroke="#3a3935" stroke-width="1">
+                  <rect x="20" y="50" width="100" height="38" fill="none" rx="2"/>
+                  <rect x="180" y="80" width="100" height="38" fill="none" rx="2"/>
+                  <rect x="50" y="140" width="100" height="38" fill="none" rx="2"/>
+                  <rect x="220" y="170" width="100" height="38" fill="none" rx="2"/>
+                  <rect x="80" y="230" width="100" height="38" fill="none" rx="2"/>
+                  <rect x="240" y="280" width="100" height="38" fill="none" rx="2"/>
+                </g>
+                <g font-family="Inter, sans-serif" font-size="12" fill="#8a8780">
+                  <text x="70" y="74" text-anchor="middle" dominant-baseline="middle">CRM</text>
+                  <text x="230" y="104" text-anchor="middle" dominant-baseline="middle">Ads</text>
+                  <text x="100" y="164" text-anchor="middle" dominant-baseline="middle">Audiences</text>
+                  <text x="270" y="194" text-anchor="middle" dominant-baseline="middle">Lifecycle</text>
+                  <text x="130" y="254" text-anchor="middle" dominant-baseline="middle">ICP?</text>
+                  <text x="290" y="304" text-anchor="middle" dominant-baseline="middle">Tracking</text>
+                </g>
+                <!-- Stray disconnected lines -->
+                <g stroke="#2a2925" stroke-width="1" stroke-dasharray="2 4" fill="none">
+                  <path d="M 120 70 Q 160 130 230 175"/>
+                  <path d="M 150 158 Q 200 200 240 245"/>
+                  <path d="M 60 250 Q 140 300 240 295"/>
+                </g>
+
+                <!-- AFTER: organized stack with accent -->
+                <g fill="none" stroke="#6b8eff" stroke-width="1">
+                  <rect x="520" y="50" width="400" height="38" rx="2"/>
+                  <rect x="520" y="100" width="400" height="38" rx="2"/>
+                  <rect x="520" y="150" width="400" height="38" rx="2"/>
+                  <rect x="520" y="200" width="400" height="38" rx="2"/>
+                  <rect x="520" y="250" width="400" height="38" rx="2"/>
+                  <rect x="520" y="300" width="400" height="38" rx="2"/>
+                </g>
+                <g font-family="Inter, sans-serif" font-size="13" fill="#e8e6e3" font-weight="500">
+                  <text x="720" y="74" text-anchor="middle" dominant-baseline="middle">ICP</text>
+                  <text x="720" y="124" text-anchor="middle" dominant-baseline="middle">Audiences</text>
+                  <text x="720" y="174" text-anchor="middle" dominant-baseline="middle">Paid channels</text>
+                  <text x="720" y="224" text-anchor="middle" dominant-baseline="middle">CRM</text>
+                  <text x="720" y="274" text-anchor="middle" dominant-baseline="middle">Lifecycle stages</text>
+                  <text x="720" y="324" text-anchor="middle" dominant-baseline="middle">Inbound leads</text>
+                </g>
+                <!-- Connecting arrows between stack items -->
+                <g stroke="#6b8eff" stroke-width="1" opacity="0.5">
+                  <line x1="720" y1="89" x2="720" y2="99"/>
+                  <line x1="720" y1="139" x2="720" y2="149"/>
+                  <line x1="720" y1="189" x2="720" y2="199"/>
+                  <line x1="720" y1="239" x2="720" y2="249"/>
+                  <line x1="720" y1="289" x2="720" y2="299"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="capabilities">
+      <div class="container">
+        <p class="section-label">Capabilities</p>
+        <h2 class="section-heading">What I bring to a team.</h2>
+
+        <div class="cap-grid">
+          <div class="cap-item">
+            <h3>Campaign &amp; Demand Gen</h3>
+            <p>Full-funnel B2B campaign management, LinkedIn Ads (ANZ and global), Meta Ads, Google Ads, ABM, lead nurture, marketing attribution.</p>
+          </div>
+          <div class="cap-item">
+            <h3>Marketing Automation &amp; CRM</h3>
+            <p>HubSpot, Marketo, Salesforce, Pipedrive, Zoho, Klaviyo, Mailchimp, Microsoft Dynamics, ActiveCampaign.</p>
+          </div>
+          <div class="cap-item">
+            <h3>AI &amp; Automation</h3>
+            <p>Claude, Claude Code, custom skills development, N8N, prompt engineering for production marketing workflows, AI-discoverability (llms.txt).</p>
+          </div>
+          <div class="cap-item">
+            <h3>Analytics &amp; SEO</h3>
+            <p>GA4, SEMrush, Ahrefs, schema implementation, marketing-attributable revenue reporting.</p>
+          </div>
+          <div class="cap-item">
+            <h3>Web &amp; Design</h3>
+            <p>Vercel, Next.js, HTML/CSS/Tailwind, JavaScript, Webflow, Figma, Canva.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="background" id="background">
+      <div class="container">
+        <p class="section-label">Background</p>
+        <h2 class="section-heading">How I got here.</h2>
+        <p>My career has moved between global SaaS, Australian telco, and B2B consultancy. I worked on Unit4's global lead nurture programme, designing multi-stream lifecycle journeys for ERP buyers across regions. At COVAU I sat inside an Australian telco during a period of significant pricing and regulatory change, working across acquisition, retention, and customer communications. Mia-Platform brought me to the UK as the first regional hire, where I built the UKI demand generation function from scratch. I joined TechTent in 2024 and now run end-to-end campaign delivery for around ten concurrent technology clients, with a particular focus on building AI-augmented systems that let the team move faster without losing the depth clients pay for.</p>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <p class="section-label">Contact</p>
+        <h2 class="section-heading">Get in touch.</h2>
+        <p class="contact-line">The best way to reach me is LinkedIn.</p>
+        <a class="contact-link" href="https://linkedin.com/in/louis-wand/" target="_blank" rel="noopener">linkedin.com/in/louis-wand</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span id="footer-text">Louis Wand &middot; Sydney &middot; Built 2026</span>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll-triggered fade-in for case studies
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+
+    // Nav border on scroll
+    (function () {
+      var nav = document.getElementById('nav');
+      var last = false;
+      function onScroll() {
+        var scrolled = window.scrollY > 8;
+        if (scrolled !== last) {
+          nav.classList.toggle('scrolled', scrolled);
+          last = scrolled;
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+
+    // Footer year
+    (function () {
+      var year = new Date().getFullYear();
+      var el = document.getElementById('footer-text');
+      if (el) el.textContent = 'Louis Wand · Sydney · Built ' + year;
+    })();
+  </script>
+
+</body>
+</html>
